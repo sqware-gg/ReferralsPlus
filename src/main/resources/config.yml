@@ -1,0 +1,92 @@
+# ReferralsPlus
+# Stores referral data in plugins/ReferralsPlus/referrals.db using SQLite.
+# Do not change unless you know what you are doing.
+config-version: 6
+
+codes:
+  # Referral codes are generated when a player first joins or runs /refer.
+  length: 8
+  characters: "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+  case-sensitive: false
+
+acceptance:
+  # New players can accept one referral within this many minutes after first join.
+  # Set to 0 to allow any player without an existing referral to use a code.
+  new-player-window-minutes: 1440
+  block-same-address: true
+
+rewards:
+  # Runs only once, immediately after /refer <code> is successfully accepted and saved.
+  # Referee = the player who used the code. Referrer = the player who owns the code.
+  # Commands are dispatched by console. Omit the leading slash.
+  # Placeholders: {referee}, {referee_uuid}, {referrer}, {referrer_uuid}, {code}
+  # Also supported: {referred}, {referred_uuid}, {player}, {player_uuid}, {referral_code}
+  enabled: false
+  referee-commands: []
+  referrer-commands: []
+
+database:
+  file-name: "referrals.db"
+  busy-timeout-millis: 5000
+  # FULL is safest. NORMAL is faster but less conservative during power loss.
+  synchronous: "FULL"
+
+internal-api:
+  enabled: true
+  # Local gateway internal API.
+  base-url: "http://127.0.0.1:3010"
+  # Must match SQWARE_INTERNAL_API_KEY configured on the gateway.
+  # If blank, the plugin will also try its own SQWARE_INTERNAL_API_KEY environment variable.
+  internal-api-key: ""
+  timeout-millis: 3000
+  max-retries: 1
+  # Prevents the internal API key from being sent to a non-local host.
+  strict-localhost-only: true
+  website-code-pattern: "^WEB-[A-Z0-9]{8}$"
+  referral-code-pattern: "^[A-Z0-9]{4,32}$"
+  minecraft-name-pattern: "^[A-Za-z0-9_]{1,16}$"
+  baseline-retry-interval-seconds: 120
+
+messages:
+  prefix: "&#2b98fdReferralsPlus &8> &7"
+  no-permission: "&#ED4245You do not have permission to do that."
+  players-only: "&#ED4245Only players can use that."
+  usage: "&7Use &#2b98fd/refer <code> &7to accept a referral, or &#2b98fd/refer &7to view your code."
+  admin-usage: "&7Admin: &#2b98fd/refer info <player|uuid|code>&7, &#2b98fd/refer list <player|uuid|code>&7, &#2b98fd/refer reload"
+  your-info: |-
+    &fYour Referral Info
+    &7Your code: &#2b98fd{code}
+    &7Referred by: &f{referred_by}
+    &7Successful referrals: &#57F287{referral_count}
+    &7Share: &f/refer {code}
+  accepted: "&#57F287Referral accepted. &7Rewards unlock after &f10h active playtime&7."
+  referrer-online-notify: "&#57F287{referred} &7accepted your referral code."
+  already-referred: "&#ED4245You have already accepted a referral."
+  invalid-code: "&#ED4245That referral code does not exist."
+  invalid-referral-format: "&#ED4245That referral code format is not valid."
+  self-referral: "&#ED4245You cannot use your own referral code."
+  not-new-player: "&#ED4245You can only accept referrals within &f{minutes} minutes &#ED4245of first joining."
+  same-address: "&#ED4245You cannot accept a referral from the same connection address."
+  database-error: "&#ED4245Referral data is temporarily unavailable. Try again shortly."
+  playtime-unavailable: "&#ED4245PlaytimePlus active time is unavailable. Try again shortly."
+  api-not-configured: "&#ED4245Account linking is not configured correctly. Contact staff."
+  api-unavailable: "&#ED4245The account service is unavailable. Try again shortly."
+  website-usage: "&7Use &#2b98fd/website <code> &7to link your Minecraft account to the website."
+  website-disabled: "&#ED4245Website linking is currently disabled."
+  website-invalid-code: "&#ED4245Website codes must look like &fWEB-XXXXXXXX&#ED4245."
+  website-not-configured: "&#ED4245Website linking is not configured correctly. Contact staff."
+  website-submitting: "&7Submitting your website link code..."
+  website-success: "&#57F287Website account linked to &f{username}&#57F287."
+  website-failed: "&#ED4245That website code is invalid or expired."
+  website-api-error: "&#ED4245The website API could not be reached. Try again shortly."
+  reloaded: "&7ReferralsPlus reloaded."
+  lookup: |-
+    &fReferral Lookup
+    &7Player: &f{name} &8(&7{uuid}&8)
+    &7Code: &#2b98fd{code}
+    &7Referred by: &f{referred_by}
+    &7Successful referrals: &#57F287{referral_count}
+  list-header: "&fReferrals by {player} &8(&7{count}&8)"
+  list-entry: "&8- &f{referred} &7used &f{code} &8({date})"
+  list-empty: "&7No referrals found for &f{player}&7."
+  unknown-player: "&#ED4245No referral account was found for that player, UUID, or code."

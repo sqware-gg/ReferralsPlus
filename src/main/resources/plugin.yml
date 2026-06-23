@@ -1,0 +1,33 @@
+name: ReferralsPlus
+version: 0.1.0
+main: dev.referralsplus.ReferralsPlusPlugin
+api-version: '26.2'
+author: SQWARE / Conflict
+website: https://sqware.gg
+description: Referral codes, referral tracking, and website account linking for Paper servers.
+softdepend:
+  - PlaytimePlus
+  - PlaceholderAPI
+commands:
+  refer:
+    description: View your referral code or accept a referral.
+    usage: /refer [code|info|list|reload]
+    aliases:
+      - referral
+      - referrals
+  website:
+    description: Link your Minecraft account to the website.
+    usage: /website <code>
+permissions:
+  referralsplus.use:
+    description: Allows players to view and accept referrals.
+    default: true
+  referralsplus.website:
+    description: Allows players to link their account with /website.
+    default: true
+  referralsplus.admin:
+    description: Allows administrative referral lookup and reload commands.
+    default: op
+    children:
+      referralsplus.use: true
+      referralsplus.website: true
